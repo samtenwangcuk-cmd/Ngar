@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NGAR — Clothing Brand</title>
+  <meta name="description" content="NGAR — modern essentials. Limited drops. Clean silhouettes." />
+  <style>
+    :root{
+      --bg:#070A0F; --panel:#0D1220; --panel2:#0B1324;
+      --text:#E5E7EB; --muted:#A3A3A3;
+      --brand:#F5F5F5; --accent:#22c55e; --accent2:#7c3aed;
+      --border:rgba(255,255,255,.10);
+      --shadow: 0 10px 30px rgba(0,0,0,.40);
+      --radius:18px;
+      --max:1120px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background:
+        radial-gradient(1200px 700px at 10% -10%, rgba(124,58,237,.25), transparent 60%),
+        radial-gradient(1100px 650px at 90% 0%, rgba(34,197,94,.18), transparent 60%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--max);margin:0 auto;padding:0 20px}
+
+    /* Header */
+    header{
+      position:sticky;top:0;z-index:50;
+      background:rgba(7,10,15,.72);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--border);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.6px}
+    .logo{
+      width:34px;height:34px;border-radius:12px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.18), transparent 45%),
+        linear-gradient(135deg, rgba(255,255,255,.9), rgba(255,255,255,.25));
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow: var(--shadow);
+    }
+    nav ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;align-items:center}
+    nav a{color:var(--muted);font-weight:700}
+    nav a:hover{color:var(--text)}
+    .cta{display:flex;gap:10px;align-items:center}
+    .btn{
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.06);
+      padding:10px 14px;
+      border-radius:14px;
+      font-weight:800;
+      letter-spacing:.2px;
+    }
+    .btn:hover{background:rgba(255,255,255,.10)}
+    .btn.primary{
+      background:linear-gradient(135deg, rgba(255,255,255,.92), rgba(255,255,255,.22));
+      color:#0a0d14;
+      border:0;
+    }
+    .btn.primary:hover{filter:brightness(1.05)}
+    .menu-btn{display:none}
+
+    /* Hero */
+    .hero{padding:58px 0 22px}
+    .hero-grid{display:grid;grid-template-columns: 1.2fr .8fr;gap:28px;align-items:start}
+    .kicker{display:inline-flex;gap:10px;align-items:center;padding:6px 10px;border:1px solid var(--border);border-radius:999px;background:rgba(255,255,255,.05);color:var(--muted);font-weight:800;font-size:13px}
+    .dot{width:8px;height:8px;border-radius:999px;background:var(--accent);box-shadow:0 0 22px rgba(34,197,94,.65)}
+    h1{margin:14px 0 10px;font-size:46px;line-height:1.02;letter-spacing:-.9px}
+    .sub{color:#cbd5e1;font-size:16px;max-width:58ch}
+    .hero-actions{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+    .pill-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .pill{padding:8px 10px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--muted);font-weight:800;font-size:13px}
+
+    /* Cards */
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .card.pad{padding:18px}
+
+    /* Right panel */
+    .drop{display:grid;gap:12px}
+    .drop .line{display:flex;justify-content:space-between;align-items:center;padding:14px;border-radius:16px;background:rgba(11,19,36,.65);border:1px solid var(--border)}
+    .drop b{font-size:16px}
+    .drop span{color:var(--muted);font-weight:800}
+
+    /* Sections */
+    section{padding:34px 0}
+    .section-title{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:14px}
+    .section-title h2{margin:0;font-size:22px;letter-spacing:-.2px}
+    .section-title p{margin:0;color:var(--muted);font-weight:700}
+
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+
+    .feature h3{margin:0 0 8px;font-size:16px}
+    .feature p{margin:0;color:#cbd5e1}
+
+    /* Product grid */
+    .product{overflow:hidden;display:flex;flex-direction:column}
+    .img{
+      height:210px;border-bottom:1px solid var(--border);
+      background:
+        radial-gradient(420px 220px at 20% 20%, rgba(34,197,94,.18), transparent 55%),
+        radial-gradient(420px 220px at 80% 20%, rgba(124,58,237,.18), transparent 55%),
+        linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+      position:relative;
+    }
+    .tag{
+      position:absolute;left:14px;top:14px;
+      padding:6px 10px;border-radius:999px;
+      border:1px solid var(--border);
+      background:rgba(7,10,15,.55);
+      color:var(--muted);
+      font-weight:900;
+      font-size:12px;
+      letter-spacing:.3px;
+    }
+    .product .body{padding:14px 14px 16px}
+    .product .name{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+    .product .name b{font-size:15px}
+    .product .name i{font-style:normal;color:var(--muted);font-weight:800}
+    .product p{margin:8px 0 0;color:#cbd5e1}
+    .product .actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+
+    /* Newsletter */
+    form{display:flex;gap:10px;flex-wrap:wrap}
+    input{
+      flex:1;min-width:220px;
+      background:rgba(255,255,255,.05);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:12px 12px;
+      color:var(--text);
+      font-weight:700;
+      outline:none;
+    }
+    input:focus{border-color:rgba(255,255,255,.22)}
+    .fine{color:var(--muted);font-size:13px;margin-top:10px}
+
+    /* Footer */
+    footer{padding:26px 0;border-top:1px solid var(--border);color:var(--muted)}
+    .footer-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+    /* Mobile */
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr}
+      h1{font-size:40px}
+      .grid-3{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      nav ul{display:none}
+      .menu-btn{display:inline-flex}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#top" aria-label="NGAR home">
+          <div class="logo" aria-hidden="true"></div>
+          <div>NGAR</div>
+        </a>
+
+        <nav aria-label="Primary">
+          <ul>
+            <li><a href="#drops">Drops</a></li>
+            <li><a href="#shop">Shop</a></li>
+            <li><a href="#story">Story</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="cta">
+          <a class="btn" href="#shop">Shop</a>
+          <a class="btn primary" href="#drops">Join the Drop List</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container">
+      <section class="hero">
+        <div class="hero-grid">
+          <div>
+            <div class="kicker"><span class="dot"></span> Limited drops • Minimal design • Built to last</div>
+            <h1>NGAR. Clean essentials for everyday.</h1>
+            <p class="sub">NGAR is a minimalist clothing label built around sharp basics, limited drops, and quality fabrics. Simple pieces that fit right, feel right, and last.</p>
+
+            <div class="hero-actions">
+              <a class="btn primary" href="#shop">Shop the collection</a>
+              <a class="btn" href="#story">Read our story</a>
+            </div>
+
+            <div class="pill-row" aria-label="Highlights">
+              <div class="pill">Heavyweight cotton</div>
+              <div class="pill">Relaxed + tailored fits</div>
+              <div class="pill">Neutral palette</div>
+              <div class="pill">Limited restocks</div>
+            </div>
+          </div>
+
+          <aside class="card pad" aria-label="Next drop details">
+            <div class="drop">
+              <div class="line"><b>Next Drop</b><span>Season 01</span></div>
+              <div class="line"><b>Release</b><span>Friday 7pm</span></div>
+              <div class="line"><b>Pieces</b><span>Tees • Hoodies • Caps</span></div>
+              <div class="line"><b>Shipping</b><span>AU + Worldwide</span></div>
+              <div class="line"><b>Restocks</b><span>Rare</span></div>
+            </div>
+            <p class="fine">Edit the drop info any time inside this single HTML file. Later we can wire this to Shopify / Stripe.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="drops">
+        <div class="section-title">
+          <h2>Drop System</h2>
+          <p>Scarcity, but honest. No fake countdowns.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card pad feature">
+            <h3>Limited runs</h3>
+            <p>We produce in small batches. When it’s gone, it’s gone — until the next season.</p>
+          </div>
+          <div class="card pad feature">
+            <h3>Fit-first patterns</h3>
+            <p>Relaxed silhouettes with clean lines. Comfort without looking sloppy.</p>
+          </div>
+          <div class="card pad feature">
+            <h3>Quality materials</h3>
+            <p>Heavier fabrics, stronger stitching, and trims that don’t feel cheap.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="shop">
+        <div class="section-title">
+          <h2>Shop</h2>
+          <p>Starter product grid (replace with real photos + prices).</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card product">
+            <div class="img"><div class="tag">NEW</div></div>
+            <div class="body">
+              <div class="name"><b>NGAR Heavy Tee</b><i>$59</i></div>
+              <p>240gsm cotton, clean neck rib, relaxed fit. Black / Stone / White.</p>
+              <div class="actions">
+                <a class="btn" href="#contact">Size guide</a>
+                <a class="btn primary" href="#contact">Notify me</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card product">
+            <div class="img"><div class="tag">DROP</div></div>
+            <div class="body">
+              <div class="name"><b>NGAR Core Hoodie</b><i>$119</i></div>
+              <p>Heavy fleece, double-layer hood, minimal branding. Built for winter.</p>
+              <div class="actions">
+                <a class="btn" href="#contact">Size guide</a>
+                <a class="btn primary" href="#contact">Notify me</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card product">
+            <div class="img"><div class="tag">LIMITED</div></div>
+            <div class="body">
+              <div class="name"><b>NGAR Cap</b><i>$39</i></div>
+              <p>Structured crown, curved brim, embroidery mark. One size adjustable.</p>
+              <div class="actions">
+                <a class="btn" href="#contact">Details</a>
+                <a class="btn primary" href="#contact">Notify me</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="story">
+        <div class="section-title">
+          <h2>Story</h2>
+          <p>Minimal brand, strong point of view.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card pad">
+            <h3 style="margin:0 0 8px">What NGAR stands for</h3>
+            <p style="margin:0;color:#cbd5e1">A sharp, quiet label: clean cuts, neutral tones, and pieces you can wear daily without thinking. No loud graphics. Just fit, fabric, and consistency.</p>
+          </div>
+          <div class="card pad">
+            <h3 style="margin:0 0 8px">What we won’t do</h3>
+            <p style="margin:0;color:#cbd5e1">We won’t chase trends every week. We won’t pretend everything is “limited” when it’s not. We’d rather ship fewer, better pieces.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="section-title">
+          <h2>Join the Drop List</h2>
+          <p>Be first. No spam.</p>
+        </div>
+        <div class="card pad">
+          <form onsubmit="event.preventDefault(); alert('Thanks — you\'re on the NGAR drop list.');">
+            <input type="email" required placeholder="Email address" aria-label="Email address" />
+            <button class="btn primary" type="submit">Join</button>
+            <a class="btn" href="#top">Back to top</a>
+          </form>
+          <div class="fine">Next step: connect this form to Mailchimp/Klaviyo, and replace the product placeholders with real photography.</div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="footer-row">
+          <div>© <span id="year"></span> NGAR</div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap">
+            <a href="#">Instagram</a>
+            <a href="#">TikTok</a>
+            <a href="#">Returns</a>
+            <a href="#">Shipping</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
